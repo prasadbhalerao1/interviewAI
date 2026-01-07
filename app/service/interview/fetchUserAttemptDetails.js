@@ -1,0 +1,52 @@
+import { getAuthToken } from '@/lib/firebase/authToken';
+
+
+const fetchUserAttemptDetails = async () => {
+
+  try { 
+    
+    const token = await getAuthToken();
+    if (!token) {
+      throw new Error('Not authenticated');
+    }
+
+    const response = await fetch(`/api/interview/attempts`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`}, 
+      cache: 'no-store',
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result?.error || 'Failed to fetch interview attempt details');
+    }
+
+    if (!result?.data) {
+      return {
+        state: false,
+        error: 'No interview attempt found',
+        message: 'No data',
+      };
+    }
+
+    return {
+      state: true,
+      data: result.data,
+      message: result.message || 'Success',
+    };
+
+  } catch (err) {
+    console.error('Interview attempt fetch error:', err); // Remove or replace with monitoring logger
+    return {
+      state: false,
+      error: err.message || 'Something went wrong',
+      message: 'Failed',
+    };
+  }
+};
+
+export default fetchUserAttemptDetails;
+

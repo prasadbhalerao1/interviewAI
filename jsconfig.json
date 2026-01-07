@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "skipLibCheck": true
+  },
+  "typeAcquisition": {
+    "exclude": ["phoenix"]
+  },
+  "exclude": ["node_modules"]
+}

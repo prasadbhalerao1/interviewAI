@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium Light Theme Palette */
+  --background: #f8fafc; /* Slate-50: A soft, professional off-white */
+  --foreground: #0f172a; /* Slate-900: Deep, readable text */
+  --primary: #4f46e5; /* Indigo-600: Vibrant primary action color */
+  --primary-foreground: #ffffff;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --border: #e2e8f0; /* Slate-200 */
+}
+
+/* 
+   We explicitly REMOVE the dark mode media query to enforce 
+   consistency. The previous dark mode implementation was partial 
+   and caused the broken "black background, white cards" look. 
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+/* Scrollbar Styling */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
